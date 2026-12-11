@@ -6,73 +6,47 @@
  *
  * HOW TO DEPLOY
  * -------------
- * 1. Open Google Sheets → create a spreadsheet named exactly:
+ * 1. Open Google Sheets -> create a spreadsheet named:
  *       Alan-Sneha RSVP
  *    Rename the first tab to:
  *       RSVP
  *
- * 2. In the spreadsheet go to:
- *       Extensions → Apps Script
+ * 2. Go to Extensions -> Apps Script.
  *
  * 3. Delete any existing code in Code.gs and paste ALL of this file.
  *
  * 4. Save (Ctrl+S / Cmd+S).
  *
- * 5. Click "Deploy" → "New deployment":
+ * 5. Click "Deploy" -> "New deployment":
  *       Type            : Web app
  *       Execute as      : Me
  *       Who has access  : Anyone
- *    Click "Deploy", grant permissions when prompted.
+ *    Click "Deploy" and authorize when prompted.
  *
- * 6. Copy the Web App URL shown after deployment.
+ * 6. Copy the Web App URL (ends with /exec).
  *
- * 7. Open  js/main.js  in the wedding project and replace:
+ * 7. Open js/main.js and replace:
  *       var SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
- *    with:
- *       var SCRIPT_URL = 'https://script.google.com/macros/s/XXXX.../exec';
- *    (paste the URL you copied in step 6 between the quotes)
- *
- * 8. Save main.js and you're done!
+ *    with your copied Web App URL.
  *
  * RE-DEPLOYING AFTER CODE CHANGES
  * --------------------------------
- * After any code change you must create a NEW deployment
- * (Deploy → New deployment) — editing an existing one won't update the live URL.
+ * After any edit to Code.gs, create a NEW deployment
+ * (Deploy -> New deployment) so the live URL runs the updated code.
  */
 
-/* ── Sheet column headers (written on first run) ─────────────────────────── */
-var HEADERS = ['Timestamp', 'Name', 'Phone', 'Guests', 'Attending', 'Wish'];
-
-/* ─────────────────────────────────────────────────────────────────────────── */
+var HEADERS = ['Timestamp', 'Name', 'Phone', 'Guests', 'Attending', 'Note'];
 
 /**
- * Returns the RSVP sheet, creating headers if the sheet is empty.
+ * Returns the RSVP sheet, creating headers on first run.
  */
 function getSheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss    = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('RSVP') || ss.insertSheet('RSVP');
 
-  /* Support standalone Apps Script projects (not bound to a Sheet) */
-  if (!ss) {
-    var props   = PropertiesService.getScriptProperties();
-    var sheetId = props.getProperty('SPREADSHEET_ID');
-    if (sheetId) {
-      ss = SpreadsheetApp.openById(sheetId);
-    } else {
-      ss = SpreadsheetApp.create('Alan-Sneha RSVP');
-      props.setProperty('SPREADSHEET_ID', ss.getId());
-    }
-  }
-
-  var sheet = ss.getSheetByName('RSVP') || ss.getSheets()[0];
-  if (sheet.getName() !== 'RSVP') {
-    sheet.setName('RSVP');
-  }
-
-  /* Write headers if this is the first row */
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
 
-    /* Style the header row */
     var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
     headerRange.setFontWeight('bold')
                .setBackground('#2E4E2E')
@@ -83,76 +57,64 @@ function getSheet() {
     sheet.setColumnWidth(1, 180); // Timestamp
     sheet.setColumnWidth(2, 200); // Name
     sheet.setColumnWidth(3, 150); // Phone
-    sheet.setColumnWidth(4, 80);  // Guests
-    sheet.setColumnWidth(5, 130); // Attending
-    sheet.setColumnWidth(6, 380); // Wish
+    sheet.setColumnWidth(4, 90);  // Guests
+    sheet.setColumnWidth(5, 210); // Attending
+    sheet.setColumnWidth(6, 360); // Note
   }
 
   return sheet;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────── */
-
 /**
- * Handles GET requests.
- * ?action=getWishes  →  returns all wishes as JSON for the Wishes Wall.
+ * GET health check — visit the Web App URL in a browser to verify deployment.
  */
-function doGet(e) {
-  var action = (e && e.parameter && e.parameter.action) || '';
-
-  if (action === 'getWishes') {
-    return getWishesResponse();
-  }
-
-  /* Default: return a simple OK so the URL is clearly working */
+function doGet() {
   return ContentService
     .createTextOutput(JSON.stringify({ result: 'ok', info: 'RSVP endpoint is live.' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
 /**
- * Handles POST requests — saves a new RSVP row.
- * Accepts application/x-www-form-urlencoded (sent by the website via no-cors fetch).
+ * POST handler — saves an RSVP submission from the website form.
  */
 function doPost(e) {
   try {
     var data = {};
 
-    /* 1. Standard form POST / query params */
-    if (e && e.parameter && (e.parameter.name || e.parameter.phone)) {
-      data = e.parameter;
-    }
-
-    /* 2. URL-encoded form body */
-    if (!data.name && e && e.postData && e.postData.contents) {
-      e.postData.contents.split('&').forEach(function (pair) {
-        var idx = pair.indexOf('=');
-        if (idx > -1) {
-          var key = pair.slice(0, idx);
-          var val = pair.slice(idx + 1);
-          data[decodeURIComponent(key.replace(/\+/g, ' '))] =
-            decodeURIComponent(val.replace(/\+/g, ' '));
-        }
+    if (e && e.parameter) {
+      Object.keys(e.parameter).forEach(function (k) {
+        data[k] = e.parameter[k];
       });
     }
 
-    /* 3. Fallback: JSON body */
     if (!data.name && e && e.postData && e.postData.contents) {
-      try { data = JSON.parse(e.postData.contents); } catch (ignore) {}
+      try {
+        var json = JSON.parse(e.postData.contents);
+        Object.keys(json).forEach(function (k) {
+          data[k] = json[k];
+        });
+      } catch (ignore) {
+        e.postData.contents.split('&').forEach(function (pair) {
+          var eq = pair.indexOf('=');
+          if (eq !== -1) {
+            var k = decodeURIComponent(pair.slice(0, eq).replace(/\+/g, ' '));
+            var v = decodeURIComponent(pair.slice(eq + 1).replace(/\+/g, ' '));
+            data[k] = v;
+          }
+        });
+      }
     }
 
     var sheet = getSheet();
 
     sheet.appendRow([
-      data.timestamp  || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-      data.name       || '',
-      data.phone      || '',
-      data.guests     || '',
-      data.attending  || '',
-      data.wish       || ''
+      data.timestamp || new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      data.name      || '',
+      data.phone     || '',
+      data.guests    || '',
+      data.attending || '',
+      data.wish      || ''
     ]);
-
-    sheet.autoResizeColumn(6);
 
     return ContentService
       .createTextOutput(JSON.stringify({ result: 'success' }))
@@ -163,46 +125,4 @@ function doPost(e) {
       .createTextOutput(JSON.stringify({ result: 'error', message: err.message }))
       .setMimeType(ContentService.MimeType.JSON);
   }
-}
-
-/**
- * Reads all rows with a non-empty Wish column and returns them as JSON.
- * Only name and wish are exposed publicly (no phone numbers).
- */
-function getWishesResponse() {
-  try {
-    var sheet = getSheet();
-    var lastRow = sheet.getLastRow();
-
-    if (lastRow <= 1) {
-      /* No data rows yet */
-      return buildJsonResponse({ wishes: [] });
-    }
-
-    /* Columns: 1=Timestamp, 2=Name, 3=Phone, 4=Guests, 5=Attending, 6=Wish */
-    var data   = sheet.getRange(2, 1, lastRow - 1, 6).getValues();
-    var wishes = [];
-
-    data.forEach(function (row) {
-      var wish = String(row[5] || '').trim();
-      var name = String(row[1] || '').trim();
-      if (wish && name) {
-        wishes.push({ name: name, wish: wish });
-      }
-    });
-
-    /* Reverse so newest wishes appear first */
-    wishes.reverse();
-
-    return buildJsonResponse({ wishes: wishes });
-
-  } catch (err) {
-    return buildJsonResponse({ wishes: [], error: err.message });
-  }
-}
-
-function buildJsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
 }

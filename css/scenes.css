@@ -58,13 +58,6 @@ img.section-bg{
   margin-inline:auto;
 }
 
-.section-content > .rsvp-card,
-.section-content > .wishes-section{
-  width:100%;
-  max-width:760px;
-  margin-inline:auto;
-}
-
 /* Narrow children */
 .section-content > .sec-head,
 .section-content > .lede,
@@ -77,6 +70,11 @@ img.section-bg{
 .section-content > .note-box{
   width:100%;
   max-width:42rem;
+  margin-inline:auto;
+}
+.section-content > .rsvp-card{
+  width:100%;
+  max-width:760px;
   margin-inline:auto;
 }
 

@@ -733,22 +733,20 @@
 })();
 
 /* ============================================================
-   RSVP + WISHES WALL
+   RSVP
    Paste your Apps Script Web App URL into SCRIPT_URL below.
    ============================================================ */
 (function () {
   'use strict';
 
   /* ─── PASTE YOUR APPS SCRIPT WEB APP URL HERE ─────────────────────────── */
-  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjF8HDqHEO0d99SdJ230lUYIke0Pg4BRiHKt1fYg_h3M90Q32k0YeRLO48JbsIdjCWhA/exec';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRXv_Ap8r9nnlVHJCzSZH-jv4puz8nC_QROfXPRfrqb3PBoZh4EfT-OVvY0EhXzDhz/exec';
   /* ──────────────────────────────────────────────────────────────────────── */
 
   var form       = document.getElementById('rsvpForm');
   var submitBtn  = document.getElementById('rsvpSubmit');
   var successBox = document.getElementById('rsvpSuccess');
   var errSubmit  = document.getElementById('errSubmit');
-  var wishesWall = document.getElementById('wishesWall');
-  var wishesEmpty= document.getElementById('wishesEmpty');
 
   if (!form) return;
 
@@ -815,12 +813,13 @@
       return;
     }
 
+    var wishEl = document.getElementById('rsvpWish');
     var data = {
       name:      document.getElementById('rsvpName').value.trim(),
       phone:     document.getElementById('rsvpPhone').value.trim(),
       guests:    document.getElementById('rsvpGuests').value,
       attending: (form.querySelector('input[name="attending"]:checked') || {}).value || '',
-      wish:      document.getElementById('rsvpWish').value.trim(),
+      wish:      wishEl ? wishEl.value.trim() : '',
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
     };
 
@@ -860,69 +859,11 @@
       setLoading(false);
       form.hidden        = true;
       successBox.hidden  = false;
-      if (data.wish) appendWishCard(data.name, data.wish, true);
       /* clean up */
       try { document.body.removeChild(hiddenForm); } catch (ignore) {}
       try { document.body.removeChild(iframe); }    catch (ignore) {}
     }, 2500);
   });
-
-  /* ── wishes wall ── */
-  function appendWishCard(name, wish, isNew) {
-    if (wishesEmpty) wishesEmpty.hidden = true;
-
-    var card = document.createElement('article');
-    card.className = 'wish-card';
-    if (isNew) card.style.animationDelay = '0s';
-
-    card.innerHTML =
-      '<p class="wish-card__quote">' + escapeHtml(wish) + '</p>' +
-      '<p class="wish-card__meta">' +
-        '<svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg>' +
-        escapeHtml(name) +
-      '</p>';
-
-    /* new wishes go at top; loaded wishes append */
-    if (isNew && wishesWall.firstChild) {
-      wishesWall.insertBefore(card, wishesWall.firstChild);
-    } else {
-      wishesWall.appendChild(card);
-    }
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-      .replace(/>/g,'&gt;').replace(/"/g,'&quot;')
-      .replace(/'/g,'&#39;');
-  }
-
-  /* ── load existing wishes from sheet on page load ── */
-  function loadWishes() {
-    if (SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') return;
-    fetch(SCRIPT_URL + '?action=getWishes')
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
-        if (!json || !Array.isArray(json.wishes)) return;
-        json.wishes.forEach(function (w) {
-          if (w.wish && w.wish.trim()) appendWishCard(w.name, w.wish, false);
-        });
-      })
-      .catch(function () { /* silently ignore if wishes can't load */ });
-  }
-
-  /* Load wishes once the main site is revealed */
-  var siteEl = document.getElementById('site');
-  if (siteEl) {
-    var mo = new MutationObserver(function () {
-      if (!document.body.classList.contains('is-revealed')) return;
-      mo.disconnect();
-      loadWishes();
-    });
-    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  } else {
-    loadWishes();
-  }
 
 })();
 

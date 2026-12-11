@@ -729,20 +729,20 @@
     </div>
   </section>
 
-  <!-- ---------- RSVP & WISHES ---------- -->
+  <!-- ---------- RSVP ---------- -->
   <section id="rsvp" class="scene scene--flow scene--ivory">
     <img class="section-bg" src="assets/images/decorations/wash-ivory.svg" alt="" loading="lazy" decoding="async">
     <div class="section-overlay" aria-hidden="true"></div>
     <div class="section-content">
       <div class="sec-head reveal">
         <p class="kicker">Kindly Respond</p>
-        <h2 class="sec-title">RSVP &amp; Wishes</h2>
+        <h2 class="sec-title">RSVP</h2>
         <div class="divider" aria-hidden="true">
           <span class="divider-line"></span>
           <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg>
           <span class="divider-line"></span>
         </div>
-        <p class="sec-note">We would love to know if you can join us in celebrating this blessed day.</p>
+        <p class="sec-note">Please let us know if you will be able to join our celebration.</p>
       </div>
 
       <div class="rsvp-card reveal" data-delay="1">
@@ -750,7 +750,7 @@
           <svg class="ico rsvp-success__ico" aria-hidden="true"><use href="#i-heart"></use></svg>
           <h3 class="rsvp-success__title">Thank You!</h3>
           <p class="rsvp-success__msg">
-            Your RSVP has been received. We cannot wait to celebrate with you!
+            Your RSVP has been received. We look forward to celebrating this blessed day with you.
           </p>
         </div>
 
@@ -759,14 +759,14 @@
             <div class="rsvp-field">
               <label class="rsvp-label" for="rsvpName">Full Name <span aria-hidden="true">*</span></label>
               <input class="rsvp-input" id="rsvpName" name="name" type="text"
-                     placeholder="Your full name" autocomplete="name" required>
-              <p class="rsvp-err" id="errName" hidden>Please enter your full name.</p>
+                     autocomplete="name" placeholder="Your full name" required>
+              <p class="rsvp-err" id="errName" hidden>Please enter your name.</p>
             </div>
 
             <div class="rsvp-field">
               <label class="rsvp-label" for="rsvpPhone">Phone Number <span aria-hidden="true">*</span></label>
               <input class="rsvp-input" id="rsvpPhone" name="phone" type="tel"
-                     placeholder="+91 98765 43210" autocomplete="tel" required>
+                     autocomplete="tel" placeholder="+91 98765 43210" required>
               <p class="rsvp-err" id="errPhone" hidden>Please enter a valid phone number.</p>
             </div>
           </div>
@@ -786,55 +786,40 @@
             </div>
 
             <div class="rsvp-field">
-              <span class="rsvp-label">Will You Attend? <span aria-hidden="true">*</span></span>
-              <div class="rsvp-radio-group" role="radiogroup" aria-label="Attendance">
+              <span class="rsvp-label">Will you attend? <span aria-hidden="true">*</span></span>
+              <div class="rsvp-radio-group" role="radiogroup" aria-label="Will you attend?">
                 <label class="rsvp-radio">
-                  <input type="radio" name="attending" value="Joyfully Accepts">
+                  <input type="radio" name="attending" value="Joyfully Attending">
                   <span class="rsvp-radio__mark" aria-hidden="true"></span>
-                  <span>Joyfully Accepts</span>
+                  <span>Joyfully Attending</span>
                 </label>
                 <label class="rsvp-radio">
-                  <input type="radio" name="attending" value="Regretfully Declines">
+                  <input type="radio" name="attending" value="Regretfully Unable to Attend">
                   <span class="rsvp-radio__mark" aria-hidden="true"></span>
-                  <span>Regretfully Declines</span>
+                  <span>Regretfully Unable to Attend</span>
                 </label>
               </div>
-              <p class="rsvp-err" id="errAttending" hidden>Please let us know if you can attend.</p>
+              <p class="rsvp-err" id="errAttending" hidden>Please choose an option.</p>
             </div>
           </div>
 
           <div class="rsvp-field">
-            <label class="rsvp-label" for="rsvpWish">
-              Blessings &amp; Wishes <span class="rsvp-optional">(Optional)</span>
-            </label>
+            <label class="rsvp-label" for="rsvpWish">Note <span class="rsvp-optional">(Optional)</span></label>
             <textarea class="rsvp-input rsvp-textarea" id="rsvpWish" name="wish"
-                      placeholder="Share a blessing or warm message for Alan &amp; Sneha..."></textarea>
+                      placeholder="Any message or dietary preference..."></textarea>
           </div>
 
           <div class="rsvp-submit-row">
             <button class="btn btn--gold rsvp-submit" id="rsvpSubmit" type="submit">
-              <span class="rsvp-submit__label">
-                <svg class="ico" aria-hidden="true"><use href="#i-heart"></use></svg>
-                Send RSVP
-              </span>
+              <span class="rsvp-submit__label">Send RSVP</span>
               <span class="rsvp-submit__loading" hidden>
                 <span class="rsvp-spinner" aria-hidden="true"></span>
-                Sending...
+                <span>Sending...</span>
               </span>
             </button>
             <p class="rsvp-err rsvp-err--submit" id="errSubmit" hidden></p>
           </div>
         </form>
-      </div>
-
-      <div class="wishes-section reveal" data-delay="2">
-        <div class="sec-head" style="margin-top:clamp(42px,7vw,64px);margin-bottom:0;">
-          <p class="kicker">Warm Words</p>
-          <h3 class="sec-title" style="font-size:clamp(24px,6vw,36px);">Blessings &amp; Wishes</h3>
-        </div>
-        <div class="wishes-wall" id="wishesWall" aria-live="polite">
-          <p class="wishes-empty" id="wishesEmpty">Be the first to leave a blessing for Alan &amp; Sneha.</p>
-        </div>
       </div>
     </div>
   </section>
