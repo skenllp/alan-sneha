@@ -825,44 +825,27 @@
 
     setLoading(true);
 
-    /*
-     * CORS-free submission via hidden iframe + native form POST.
-     * Apps Script receives the data normally; we don't need to read
-     * the response, so CORS is never an issue.
-     * We show success after a short delay (time for the POST to travel).
-     */
-    var iframeName = 'rsvpSink_' + Date.now();
-    var iframe = document.createElement('iframe');
-    iframe.name = iframeName;
-    iframe.style.cssText = 'display:none;position:absolute;width:0;height:0;border:0;';
-    document.body.appendChild(iframe);
-
-    var hiddenForm = document.createElement('form');
-    hiddenForm.method  = 'POST';
-    hiddenForm.action  = SCRIPT_URL;
-    hiddenForm.target  = iframeName;
-    hiddenForm.style.cssText = 'display:none;';
-
+    var body = new URLSearchParams();
     Object.keys(data).forEach(function (k) {
-      var input = document.createElement('input');
-      input.type  = 'hidden';
-      input.name  = k;
-      input.value = data[k];
-      hiddenForm.appendChild(input);
+      body.append(k, data[k]);
     });
 
-    document.body.appendChild(hiddenForm);
-    hiddenForm.submit();
-
-    /* Show success after 2.5 s — plenty of time for the POST to land */
-    setTimeout(function () {
+    fetch(SCRIPT_URL, {
+      method:  'POST',
+      mode:    'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body:    body.toString()
+    }).then(function () {
       setLoading(false);
-      form.hidden        = true;
-      successBox.hidden  = false;
-      /* clean up */
-      try { document.body.removeChild(hiddenForm); } catch (ignore) {}
-      try { document.body.removeChild(iframe); }    catch (ignore) {}
-    }, 2500);
+      form.hidden       = true;
+      successBox.hidden = false;
+    }).catch(function () {
+      setLoading(false);
+      if (errSubmit) {
+        errSubmit.textContent = 'Could not send RSVP right now. Please check your connection and try again.';
+        errSubmit.hidden = false;
+      }
+    });
   });
 
 })();
