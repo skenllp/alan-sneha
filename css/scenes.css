@@ -51,9 +51,17 @@ img.section-bg{
 .section-content > .venue-grid,
 .section-content > .photo-wall,
 .section-content > .photo-wall-stage,
+.section-content > .sticker-swipe,
 .section-content > .couple-photo-wrap{
   max-width:68rem;
   width:100%;
+  margin-inline:auto;
+}
+
+.section-content > .rsvp-card,
+.section-content > .wishes-section{
+  width:100%;
+  max-width:760px;
   margin-inline:auto;
 }
 

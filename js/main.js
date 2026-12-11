@@ -740,7 +740,7 @@
   'use strict';
 
   /* ─── PASTE YOUR APPS SCRIPT WEB APP URL HERE ─────────────────────────── */
-  var SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjF8HDqHEO0d99SdJ230lUYIke0Pg4BRiHKt1fYg_h3M90Q32k0YeRLO48JbsIdjCWhA/exec';
   /* ──────────────────────────────────────────────────────────────────────── */
 
   var form       = document.getElementById('rsvpForm');
@@ -924,4 +924,141 @@
     loadWishes();
   }
 
+})();
+
+/* ============================================================
+   11 · COUPLE STICKER SWIPE DECK
+   ============================================================ */
+(function initStickerDeck() {
+  var carousel = document.getElementById('stickerCarousel');
+  var deck     = document.getElementById('stickerTrack');
+  if (!carousel || !deck) return;
+
+  var slides  = Array.prototype.slice.call(deck.querySelectorAll('.sticker-slide'));
+  var dots    = Array.prototype.slice.call(carousel.querySelectorAll('.sticker-dot'));
+  var prevBtn = carousel.querySelector('.sticker-nav--prev');
+  var nextBtn = carousel.querySelector('.sticker-nav--next');
+  var total   = slides.length;
+  if (!total) return;
+
+  var current = 0;
+  var animating = false;
+
+  function renderStack() {
+    slides.forEach(function (card, idx) {
+      var rel = (idx - current + total) % total;
+      card.style.transform = '';
+      card.classList.remove('is-front', 'is-next', 'is-back', 'is-leaving-left', 'is-leaving-right', 'is-dragging');
+      if (rel === 0) card.classList.add('is-front');
+      else if (rel === 1) card.classList.add('is-next');
+      else card.classList.add('is-back');
+    });
+    dots.forEach(function (dot, i) {
+      var active = i === current;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function swipeStep(dir) {
+    if (animating) return;
+    animating = true;
+    var front = slides[current];
+    front.style.transform = '';
+    front.classList.remove('is-dragging');
+    front.classList.add(dir < 0 ? 'is-leaving-left' : 'is-leaving-right');
+
+    setTimeout(function () {
+      current = (current + (dir < 0 ? 1 : -1) + total) % total;
+      renderStack();
+      animating = false;
+    }, 300);
+  }
+
+  function jumpTo(index) {
+    if (animating) return;
+    var target = (index + total) % total;
+    if (target === current) return;
+    current = target;
+    renderStack();
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { swipeStep(1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { swipeStep(-1); });
+
+  dots.forEach(function (dot, idx) {
+    dot.addEventListener('click', function () { jumpTo(idx); });
+  });
+
+  deck.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); swipeStep(1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); swipeStep(-1); }
+  });
+
+  /* Touch + mouse drag physics on the front card */
+  var dragging = false;
+  var activeCard = null;
+  var startX = 0;
+  var startY = 0;
+  var dx = 0;
+  var lockedAxis = null;
+
+  deck.addEventListener('pointerdown', function (e) {
+    if (animating) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    activeCard = slides[current];
+    if (!activeCard) return;
+    dragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    dx = 0;
+    lockedAxis = null;
+    if (e.pointerType === 'mouse') {
+      activeCard.classList.add('is-dragging');
+      deck.setPointerCapture(e.pointerId);
+    }
+  });
+
+  deck.addEventListener('pointermove', function (e) {
+    if (!dragging || !activeCard) return;
+    var curDx = e.clientX - startX;
+    var curDy = e.clientY - startY;
+
+    if (!lockedAxis) {
+      if (Math.abs(curDx) > 8 || Math.abs(curDy) > 8) {
+        lockedAxis = Math.abs(curDx) >= Math.abs(curDy) ? 'x' : 'y';
+        if (lockedAxis === 'x') {
+          activeCard.classList.add('is-dragging');
+          try { deck.setPointerCapture(e.pointerId); } catch (ignore) {}
+        }
+      }
+      if (lockedAxis !== 'x') return;
+    }
+
+    if (lockedAxis === 'y') return;
+    dx = curDx;
+    var rot = dx * 0.06;
+    activeCard.style.transform = 'translate3d(' + dx + 'px, ' + (curDy * 0.12) + 'px, 0) rotate(' + rot + 'deg)';
+  });
+
+  function endSwipe(e) {
+    if (!dragging || !activeCard) return;
+    dragging = false;
+    try { deck.releasePointerCapture(e.pointerId); } catch (ignore) {}
+
+    if (lockedAxis === 'x' && Math.abs(dx) > 65) {
+      swipeStep(dx < 0 ? -1 : 1);
+    } else {
+      activeCard.classList.remove('is-dragging');
+      activeCard.style.transform = '';
+    }
+    activeCard = null;
+    dx = 0;
+    lockedAxis = null;
+  }
+
+  deck.addEventListener('pointerup', endSwipe);
+  deck.addEventListener('pointercancel', endSwipe);
+
+  renderStack();
 })();

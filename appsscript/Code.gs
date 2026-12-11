@@ -49,11 +49,23 @@ var HEADERS = ['Timestamp', 'Name', 'Phone', 'Guests', 'Attending', 'Wish'];
  * Returns the RSVP sheet, creating headers if the sheet is empty.
  */
 function getSheet() {
-  var ss    = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('RSVP');
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
 
-  if (!sheet) {
-    sheet = ss.insertSheet('RSVP');
+  /* Support standalone Apps Script projects (not bound to a Sheet) */
+  if (!ss) {
+    var props   = PropertiesService.getScriptProperties();
+    var sheetId = props.getProperty('SPREADSHEET_ID');
+    if (sheetId) {
+      ss = SpreadsheetApp.openById(sheetId);
+    } else {
+      ss = SpreadsheetApp.create('Alan-Sneha RSVP');
+      props.setProperty('SPREADSHEET_ID', ss.getId());
+    }
+  }
+
+  var sheet = ss.getSheetByName('RSVP') || ss.getSheets()[0];
+  if (sheet.getName() !== 'RSVP') {
+    sheet.setName('RSVP');
   }
 
   /* Write headers if this is the first row */
@@ -106,25 +118,27 @@ function doPost(e) {
   try {
     var data = {};
 
-    /* URL-encoded form body — the format sent by the website */
-    if (e.postData && e.postData.contents) {
+    /* 1. Standard form POST / query params */
+    if (e && e.parameter && (e.parameter.name || e.parameter.phone)) {
+      data = e.parameter;
+    }
+
+    /* 2. URL-encoded form body */
+    if (!data.name && e && e.postData && e.postData.contents) {
       e.postData.contents.split('&').forEach(function (pair) {
-        var parts = pair.split('=');
-        if (parts.length === 2) {
-          data[decodeURIComponent(parts[0].replace(/\+/g, ' '))] =
-            decodeURIComponent(parts[1].replace(/\+/g, ' '));
+        var idx = pair.indexOf('=');
+        if (idx > -1) {
+          var key = pair.slice(0, idx);
+          var val = pair.slice(idx + 1);
+          data[decodeURIComponent(key.replace(/\+/g, ' '))] =
+            decodeURIComponent(val.replace(/\+/g, ' '));
         }
       });
     }
 
-    /* Fallback: try JSON body */
-    if (!data.name && e.postData && e.postData.contents) {
+    /* 3. Fallback: JSON body */
+    if (!data.name && e && e.postData && e.postData.contents) {
       try { data = JSON.parse(e.postData.contents); } catch (ignore) {}
-    }
-
-    /* Also accept parameters sent via query string */
-    if (!data.name && e.parameter) {
-      data = e.parameter;
     }
 
     var sheet = getSheet();
