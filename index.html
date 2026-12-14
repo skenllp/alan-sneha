@@ -264,7 +264,7 @@
 
       <h1 class="hero-names">
         <span class="hero-names__n">Alan James</span>
-        <span class="hero-names__amp" aria-hidden="true">&amp;</span>
+        <span class="hero-names__amp" aria-hidden="true"><span class="hero-names__heart">&#10084;&#65039;</span></span>
         <span class="hero-names__n">Sneha Chirayath</span>
       </h1>
 
@@ -460,6 +460,12 @@
 
       <div class="couple-grid">
         <article class="person reveal" data-delay="2">
+          <div class="person-photo">
+            <img class="person-photo-img person-photo-img--groom"
+                 src="assets/images/gallery/groom.jpg"
+                 alt="Alan James — The Groom"
+                 loading="lazy" decoding="async">
+          </div>
           <p class="person-role">The Groom</p>
           <h3 class="person-name">Alan James</h3>
           <p class="person-line">S/o Mr. James M. K. &amp; Mrs. Mini James</p>
@@ -473,11 +479,89 @@
         </div>
 
         <article class="person reveal" data-delay="1">
+          <div class="person-photo">
+            <img class="person-photo-img person-photo-img--bride"
+                 src="assets/images/gallery/bride.jpg"
+                 alt="Sneha Das Chirayath — The Bride"
+                 loading="lazy" decoding="async">
+          </div>
           <p class="person-role">The Bride</p>
           <h3 class="person-name">Sneha Das Chirayath</h3>
           <p class="person-line">D/o Mr. Dasan Chirayath &amp; Mrs. Rani Dasan</p>
           <p class="person-place">Chirayath House<br>Nedupuzha, Thrissur</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- MOMENTS ---------- -->
+  <section id="gallery" class="scene scene--flow scene--beige">
+    <img class="section-bg" src="assets/images/decorations/wash-beige.svg" alt="" loading="lazy" decoding="async">
+    <div class="section-overlay" aria-hidden="true"></div>
+    <div class="gallery-rays" aria-hidden="true"></div>
+    <div class="section-content">
+      <div class="sec-head reveal">
+        <p class="kicker">Pre-wedding Canvas</p>
+        <h2 class="sec-title">A Few Moments We Cherish</h2>
+        <div class="divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="ico" aria-hidden="true"><use href="#i-rose"></use></svg>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+
+      <div class="photo-wall-stage">
+        <div class="photo-wall__fx" aria-hidden="true">
+          <span class="photo-decor photo-decor--spark a"></span>
+          <span class="photo-decor photo-decor--spark b"></span>
+          <span class="photo-decor photo-decor--spark c"></span>
+          <span class="photo-decor photo-decor--petal d"></span>
+          <span class="photo-decor photo-decor--petal e"></span>
+          <span class="photo-decor photo-decor--dot f"></span>
+          <span class="photo-decor photo-decor--dot g"></span>
+          <span class="photo-decor photo-decor--ray h"></span>
+        </div>
+
+        <div class="photo-wall" id="photoWall" aria-label="Alan and Sneha moments">
+          <figure class="photo-card photo-card--md"
+                  data-enter="left" data-speed="0.05"
+                  style="--rot:-3deg;--nudge-y:14px;--scale:1;--drift-delay:0s;">
+            <div class="photo-card__inner">
+              <div class="photo-card__paper">
+                <img loading="lazy" decoding="async"
+                     src="assets/images/gallery/01.jpg"
+                     data-placeholder="Photo 01"
+                     alt="Alan James — cherished moment">
+              </div>
+            </div>
+          </figure>
+
+          <figure class="photo-card photo-card--lg"
+                  data-enter="up" data-speed="-0.04"
+                  style="--rot:1.6deg;--nudge-y:-6px;--scale:1.02;--drift-delay:.6s;">
+            <div class="photo-card__inner">
+              <div class="photo-card__paper">
+                <img loading="lazy" decoding="async"
+                     src="assets/images/gallery/03.jpg"
+                     data-placeholder="Photo 02"
+                     alt="Alan and Sneha — together">
+              </div>
+            </div>
+          </figure>
+
+          <figure class="photo-card photo-card--md"
+                  data-enter="right" data-speed="0.07"
+                  style="--rot:3.2deg;--nudge-y:16px;--scale:1;--drift-delay:1.1s;">
+            <div class="photo-card__inner">
+              <div class="photo-card__paper">
+                <img loading="lazy" decoding="async"
+                     src="assets/images/gallery/02.png"
+                     data-placeholder="Photo 03"
+                     alt="Sneha Chirayath — candid moment">
+              </div>
+            </div>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -547,130 +631,6 @@
     </div>
   </section>
 
-  <!-- ---------- GALLERY ---------- -->
-  <!-- <section id="gallery" class="scene scene--flow scene--ivory">
-    <img class="section-bg" src="assets/images/decorations/wash-ivory.svg" alt="" loading="lazy" decoding="async">
-    <div class="section-overlay" aria-hidden="true"></div>
-    <div class="gallery-rays" aria-hidden="true"></div>
-    <div class="section-content">
-      <div class="sec-head reveal">
-        <p class="kicker">Pre-wedding Canvas</p>
-        <h2 class="sec-title">A Few Moments We Cherish</h2>
-        <div class="divider" aria-hidden="true">
-          <span class="divider-line"></span>
-          <svg class="ico" aria-hidden="true"><use href="#i-rose"></use></svg>
-          <span class="divider-line"></span>
-        </div>
-      </div>
-
-      <div class="photo-wall-stage">
-        <div class="photo-wall__fx" aria-hidden="true">
-          <span class="photo-decor photo-decor--spark a"></span>
-          <span class="photo-decor photo-decor--spark b"></span>
-          <span class="photo-decor photo-decor--spark c"></span>
-          <span class="photo-decor photo-decor--petal d"></span>
-          <span class="photo-decor photo-decor--petal e"></span>
-          <span class="photo-decor photo-decor--dot f"></span>
-          <span class="photo-decor photo-decor--dot g"></span>
-          <span class="photo-decor photo-decor--ray h"></span>
-        </div>
-
-        <div class="photo-wall" id="photoWall" aria-label="Wedding photographs">
-          <figure class="photo-card photo-card--md"
-                  data-enter="left" data-speed="0.05"
-                  style="--rot:-3.4deg;--nudge-y:18px;--scale:1;--drift-delay:0s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_1.jpeg"
-                     data-placeholder="Photo 01"
-                     alt="Alan and Sneha — a candid moment together">
-              </div>
-            </div>
-          </figure>
-
-          <figure class="photo-card photo-card--sm"
-                  data-enter="up" data-speed="-0.04"
-                  style="--rot:2.8deg;--nudge-y:-6px;--scale:.94;--drift-delay:.6s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_2.jpeg"
-                     data-placeholder="Photo 02"
-                     alt="Alan and Sneha — wedding portrait">
-              </div>
-            </div>
-          </figure>
-
-          <figure class="photo-card photo-card--lg"
-                  data-enter="right" data-speed="0.08"
-                  style="--rot:4.2deg;--nudge-y:22px;--scale:1.02;--drift-delay:1.1s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_3.jpeg"
-                     data-placeholder="Photo 03"
-                     alt="Alan and Sneha — candid moment">
-              </div>
-            </div>
-          </figure>
-
-          <figure class="photo-card photo-card--sm"
-                  data-enter="left" data-speed="-0.06"
-                  style="--rot:-2.2deg;--nudge-y:8px;--scale:.92;--drift-delay:.3s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_4.jpeg"
-                     data-placeholder="Photo 04"
-                     alt="Alan and Sneha — a quiet glance">
-              </div>
-            </div>
-          </figure>
-
-          <figure class="photo-card photo-card--md"
-                  data-enter="up" data-speed="0.03"
-                  style="--rot:3.1deg;--nudge-y:-14px;--scale:.98;--drift-delay:1.4s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_5.jpeg"
-                     data-placeholder="Photo 05"
-                     alt="Alan and Sneha — together">
-              </div>
-            </div>
-          </figure>
-
-          <figure class="photo-card photo-card--lg"
-                  data-enter="right" data-speed="-0.07"
-                  style="--rot:-4.6deg;--nudge-y:16px;--scale:1.04;--drift-delay:.9s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_6.jpeg"
-                     data-placeholder="Photo 06"
-                     alt="Alan and Sneha — celebration">
-              </div>
-            </div>
-          </figure>
-
-          <figure class="photo-card photo-card--md"
-                  data-enter="left" data-speed="0.06"
-                  style="--rot:2.4deg;--nudge-y:4px;--scale:.96;--drift-delay:1.7s;">
-            <div class="photo-card__inner">
-              <div class="photo-card__paper">
-                <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/Gallery_7.jpeg"
-                     data-placeholder="Photo 07"
-                     alt="Alan and Sneha — a cherished moment">
-              </div>
-            </div>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
   <!-- ---------- COUPLE STICKERS ---------- -->
   <section id="stickers" class="scene scene--flow scene--beige">
     <img class="section-bg" src="assets/images/decorations/wash-beige.svg" alt="" loading="lazy" decoding="async">
@@ -690,14 +650,14 @@
         <div class="sticker-deck" id="stickerTrack" tabindex="0">
           <figure class="sticker-slide is-front" data-index="0">
             <img class="sticker-img"
-                 src="assets/images/stickers/sticker-proposal.png"
-                 alt="Alan proposing to Sneha"
+                 src="assets/images/stickers/sticker-together.png"
+                 alt="Alan and Sneha holding hands"
                  draggable="false" loading="lazy" decoding="async">
           </figure>
           <figure class="sticker-slide is-next" data-index="1">
             <img class="sticker-img"
-                 src="assets/images/stickers/sticker-together.png"
-                 alt="Alan and Sneha holding hands"
+                 src="assets/images/stickers/sticker-proposal.png"
+                 alt="Alan proposing to Sneha"
                  draggable="false" loading="lazy" decoding="async">
           </figure>
           <figure class="sticker-slide is-back" data-index="2">

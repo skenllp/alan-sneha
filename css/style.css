@@ -882,19 +882,15 @@ body:not(.is-revealed) #site * {
 }
 .hero-names__n{display:block}
 .hero-names__amp{
+  display:inline-flex;align-items:center;gap:6px;
   font-family:var(--f-display);font-style:italic;font-weight:400;
-  font-size:.58em;line-height:1;margin:clamp(2px,1%,6px) 0;color:var(--gold-dk);
-  text-transform:none;letter-spacing:0;
+  font-size:.44em;line-height:1;margin:clamp(4px,1.2%,8px) 0;color:var(--gold-dk);
+  text-transform:none;letter-spacing:.06em;
 }
-
-.hero-names__amp {
-  font-family: var(--f-display);
-  font-style: italic;
-  font-weight: 300;
-  font-size: .32em;
-  line-height: 1;
-  margin: clamp(2px, 1%, 5px) 0;
-  color: var(--gold-dk);
+.hero-names__heart{
+  font-style:normal;
+  font-size:.86em;
+  line-height:1;
 }
 
 .hero-date {
@@ -1532,6 +1528,33 @@ body:not(.is-revealed) #site * {
   max-width: 320px;
 }
 
+.person-photo {
+  position: relative;
+  width: clamp(148px, 38vw, 192px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(145deg, rgba(212, 184, 106, .55), rgba(184, 148, 42, .18));
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .75), 0 0 0 1px rgba(212, 184, 106, .28);
+}
+
+.person-photo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.person-photo-img--groom {
+  object-position: 52% 45%;
+}
+
+.person-photo-img--bride {
+  object-position: 45% 12%;
+}
+
 .person-role {
   font-size: 9.5px;
   letter-spacing: .32em;
@@ -1542,12 +1565,14 @@ body:not(.is-revealed) #site * {
 }
 
 .person-name {
-  font-family: var(--f-script);
-  font-weight: 400;
-  font-size: clamp(26px, 6.5vw, 38px);
+  font-family: "Cinzel", var(--f-title);
+  font-weight: 500;
+  font-size: clamp(20px, 4.8vw, 28px);
+  letter-spacing: .06em;
+  text-transform: uppercase;
   color: #FBF5E8;
-  margin: 0 0 8px;
-  line-height: 1.2;
+  margin: 0 0 10px;
+  line-height: 1.25;
 }
 
 .person-line {
@@ -1596,13 +1621,13 @@ body:not(.is-revealed) #site * {
 }
 
 .couple-initial {
-  font-family: var(--f-script);
-  font-size: clamp(38px, 8vw, 54px);
-  font-weight: 400;
+  font-family: "Cinzel", var(--f-title);
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 500;
   color: var(--gold-lt);
   line-height: 1;
   text-shadow: 0 2px 18px rgba(212, 184, 106, .45);
-  letter-spacing: .02em;
+  letter-spacing: .04em;
 }
 
 /* ---------- family ---------- */
@@ -1966,11 +1991,12 @@ body:not(.is-revealed) #site * {
   position: relative;
   z-index: 1;
   width: 100%;
+  aspect-ratio: 3 / 4;
   height: auto;
   max-width: 100%;
   display: block;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center 20%;
   border-radius: 4px;
   background: rgba(228, 218, 198, .35);
 }
