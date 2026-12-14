@@ -264,7 +264,38 @@
 
       <h1 class="hero-names">
         <span class="hero-names__n">Alan James</span>
-        <span class="hero-names__amp" aria-hidden="true"><span class="hero-names__heart">&#10084;&#65039;</span></span>
+        <span class="hero-names__amp" aria-hidden="true">
+          <svg class="hero-names__heart" viewBox="0 0 100 90" aria-hidden="true">
+            <defs>
+              <linearGradient id="dlhGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#ff2e2e"/>
+                <stop offset="50%" stop-color="#d40b0b"/>
+                <stop offset="100%" stop-color="#7c0000"/>
+              </linearGradient>
+            </defs>
+            <!-- Upper-left heart -->
+            <path d="M 27.71,21 C 16.7,9.01 -1.73,16.46 4.43,34.17 C 9.16,46.88 28.45,50 38.31,57.99 C 42.44,45.99 57.15,33.12 54.42,19.83 C 50.26,1.55 30.69,5 27.71,21 Z"
+                  fill="none" stroke="#680000" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
+            <path d="M 27.71,21 C 16.7,9.01 -1.73,16.46 4.43,34.17 C 9.16,46.88 28.45,50 38.31,57.99 C 42.44,45.99 57.15,33.12 54.42,19.83 C 50.26,1.55 30.69,5 27.71,21 Z"
+                  fill="none" stroke="url(#dlhGrad)" stroke-width="3.6" stroke-linejoin="miter" stroke-miterlimit="4"/>
+            <path d="M 27.71,21 C 16.7,9.01 -1.73,16.46 4.43,34.17 C 9.16,46.88 28.45,50 38.31,57.99 C 42.44,45.99 57.15,33.12 54.42,19.83 C 50.26,1.55 30.69,5 27.71,21 Z"
+                  fill="none" stroke="#ff7a7a" stroke-width="1" stroke-linejoin="miter" stroke-miterlimit="4" opacity=".55" transform="translate(-0.4,-0.4)"/>
+            <!-- Bottom-right heart (passes OVER at lower crossing) -->
+            <path d="M 66.16,43.04 C 57.74,29.85 39.05,33.83 41.93,51.62 C 44.28,64.45 62.02,70.63 70.03,79.84 C 75.95,69.16 92.02,59.43 91.65,46.4 C 90.77,28.39 71.66,28.39 66.16,43.04 Z"
+                  fill="none" stroke="#680000" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
+            <path d="M 66.16,43.04 C 57.74,29.85 39.05,33.83 41.93,51.62 C 44.28,64.45 62.02,70.63 70.03,79.84 C 75.95,69.16 92.02,59.43 91.65,46.4 C 90.77,28.39 71.66,28.39 66.16,43.04 Z"
+                  fill="none" stroke="url(#dlhGrad)" stroke-width="3.6" stroke-linejoin="miter" stroke-miterlimit="4"/>
+            <path d="M 66.16,43.04 C 57.74,29.85 39.05,33.83 41.93,51.62 C 44.28,64.45 62.02,70.63 70.03,79.84 C 75.95,69.16 92.02,59.43 91.65,46.4 C 90.77,28.39 71.66,28.39 66.16,43.04 Z"
+                  fill="none" stroke="#ff7a7a" stroke-width="1" stroke-linejoin="miter" stroke-miterlimit="4" opacity=".55" transform="translate(-0.4,-0.4)"/>
+            <!-- Upper-right arc of upper-left heart (passes OVER at upper crossing) -->
+            <path d="M 47.04,42.44 C 51.72,35.11 56,27.54 54.42,19.83 C 52.92,13.25 49.43,9.48 45.43,8.11"
+                  fill="none" stroke="#680000" stroke-width="5.2" stroke-linejoin="miter" stroke-linecap="butt"/>
+            <path d="M 46.55,43.2 C 51.42,35.63 56.06,27.8 54.42,19.83 C 52.71,12.34 48.42,8.49 43.74,7.67"
+                  fill="none" stroke="url(#dlhGrad)" stroke-width="3.6" stroke-linejoin="miter" stroke-linecap="round"/>
+            <path d="M 46.55,43.2 C 51.42,35.63 56.06,27.8 54.42,19.83 C 52.71,12.34 48.42,8.49 43.74,7.67"
+                  fill="none" stroke="#ff7a7a" stroke-width="1" stroke-linejoin="miter" stroke-linecap="round" opacity=".55" transform="translate(-0.4,-0.4)"/>
+          </svg>
+        </span>
         <span class="hero-names__n">Sneha Chirayath</span>
       </h1>
 
@@ -555,7 +586,7 @@
             <div class="photo-card__inner">
               <div class="photo-card__paper">
                 <img loading="lazy" decoding="async"
-                     src="assets/images/gallery/02.png"
+                     src="assets/images/gallery/02.jpg"
                      data-placeholder="Photo 03"
                      alt="Sneha Chirayath — candid moment">
               </div>
